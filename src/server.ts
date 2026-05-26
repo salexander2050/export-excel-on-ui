@@ -6,11 +6,54 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import XLSXTransformStream from 'xlsx-write-stream';
+
+type CustomerRow = {
+  name: string;
+  country: string;
+  company: string;
+  representative: string;
+};
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
+
+app.use(express.json({ limit: '1mb' }));
+
+app.post('/api/export/current-page', (req, res) => {
+  const rows = Array.isArray(req.body?.rows) ? (req.body.rows as CustomerRow[]) : [];
+
+  res.setHeader(
+    'Content-Type',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  );
+  res.setHeader('Content-Disposition', 'attachment; filename="customers-current-page.xlsx"');
+
+  const workbookStream = new XLSXTransformStream();
+
+  workbookStream.on('error', (error: unknown) => {
+    console.error('Failed to generate workbook stream', error);
+    if (!res.headersSent) {
+      res.status(500).json({ message: 'Failed to generate export' });
+    }
+  });
+
+  workbookStream.pipe(res);
+  workbookStream.write(['Name', 'Country', 'Company', 'Representative']);
+
+  for (const row of rows) {
+    workbookStream.write([
+      String(row.name ?? ''),
+      String(row.country ?? ''),
+      String(row.company ?? ''),
+      String(row.representative ?? ''),
+    ]);
+  }
+
+  workbookStream.end();
+});
 
 /**
  * Example Express Rest API endpoints can be defined here.

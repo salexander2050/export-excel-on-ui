@@ -1,0 +1,120 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.page-shell {
+  min-height: 100vh;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.05), transparent 32%),
+    #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-card {
+  width: min(1040px, 100%);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.12);
+  padding: 1.5rem;
+  backdrop-filter: blur(14px);
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2vw, 2.25rem);
+  line-height: 1.1;
+  color: #0f172a;
+}
+
+.subtitle {
+  margin: 0.55rem 0 0;
+  max-width: 58ch;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.export-button {
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+}
+
+:host ::ng-deep .prime-table .p-datatable-wrapper {
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+:host ::ng-deep .prime-table .p-datatable-thead > tr > th {
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 700;
+  border-color: #dbe4f0;
+  padding-block: 1rem;
+}
+
+:host ::ng-deep .prime-table .p-datatable-tbody > tr > td {
+  background: white;
+  padding-block: 0.95rem;
+  border-color: #e2e8f0;
+  color: #1e293b;
+}
+
+:host ::ng-deep .prime-table .p-paginator {
+  border: 0;
+  padding-top: 1rem;
+}
+
+:host ::ng-deep .prime-table .p-paginator-current {
+  margin-right: auto;
+  color: #475569;
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    padding: 1rem;
+  }
+
+  .page-card {
+    padding: 1rem;
+    border-radius: 1.1rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

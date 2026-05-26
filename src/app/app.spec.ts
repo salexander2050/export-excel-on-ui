@@ -1,10 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { CustomerserviceComponent } from './customerservice/customerservice.component';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App],
+      imports: [CustomerserviceComponent, App],
     }).compileComponents();
   });
 
@@ -14,10 +15,11 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
+  it('should render the customerservice page', async () => {
+    const fixture = TestBed.createComponent(CustomerserviceComponent);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, my-export-app');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Customer export table');
+    expect(compiled.querySelector('button[pbutton]') || compiled.querySelector('button')).toBeTruthy();
   });
 });
